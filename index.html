@@ -809,6 +809,19 @@
         const successMessage = document.getElementById('successMessage');
         const errorMessage = document.getElementById('errorMessage');
 
+        // Auto-format Amazon Order ID as XXX-XXXXXXX-XXXXXXX while typing/pasting
+        const orderIdInput = document.getElementById('orderId');
+        orderIdInput.addEventListener('input', function (e) {
+            const digits = e.target.value.replace(/\D/g, '').slice(0, 17); // keep digits only, max 17
+            let formatted = digits;
+            if (digits.length > 10) {
+                formatted = digits.slice(0, 3) + '-' + digits.slice(3, 10) + '-' + digits.slice(10);
+            } else if (digits.length > 3) {
+                formatted = digits.slice(0, 3) + '-' + digits.slice(3);
+            }
+            e.target.value = formatted;
+        });
+
         form.addEventListener('submit', async function(e) {
             e.preventDefault();
             
